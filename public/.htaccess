@@ -1,0 +1,21 @@
+# Este archivo sirve para realizar configuraciones adicionales para nuestro proyecto 
+# en el servidor web Apache
+# URL rewrite -> Reescritura de URL, para crear URL limpias y amigables.
+RewriteEngine On
+RewriteRule ^test.html$ test.html
+
+# Habilitar el motor de reescritura
+RewriteEngine On
+
+# Verificar si el recurso solicitado no es un directorio.
+# Esto asegura que las solicitudes a directorios no sean reescritas
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Verificar si el recurso solicitado no es un archivo
+# Esto asegura que las solicitudes a archivos no sean reescritas
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Reescribe todas las solicitudes al archivo index.php
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+# Esto redirige cualquier ruta no existente al archivo index.php
+# con la URL original como parámetro de consulta
