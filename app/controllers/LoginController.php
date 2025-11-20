@@ -34,7 +34,8 @@ class LoginController extends Controller
         $dni_empleado=$data['DNI'];
         $nombre_usuario=trim($data['user']);
         $id_rol=2;
-        $clave=$data['clave'];
+        $hash= password_hash($data['clave'],PASSWORD_DEFAULT);
+        $clave=$hash;
         $modelo=$this->loadModel('Empleado');
         $ok=$modelo->agregarEmpleado($nombre_empleado, $apellido_paterno_empleado, $apellido_materno_empleado, $dni_empleado, $telefono_empleado, $nombre_usuario, $fecha_ingreso, $id_rol, $clave);
          header("Content-Type: application/json");

@@ -19,10 +19,12 @@
         <button class="btn btn-outline-dark btn-sm" type="submit" name="buscar"><i class="bi bi-search"></i></button>
         <button class="btn btn-secondary btn-sm">Cancelar</button>
     </form>
+    <div class="alert alert-danger" role="alert" id="excepcion">
+    </div>
     <br>
     <hr>
-<div class="table-responsive" style="">
-    <table class="table table-striped table-hover">
+<div class="table-responsive" style="max-height: 300px; overflow-y: auto">
+    <table class="table table-striped table-hover" id="dgvListado">
         <thead>
             <tr>
                 <th>ID</th>
@@ -54,7 +56,7 @@
                             <input type="hidden" name="id" value="<?=$empleados['id_empleado']?>">
                             <button class="btn btn-info" type="submit" name="edit"><i class="bi bi-pencil"></i></button>
                         </form>
-                        <a class="btn btn-danger" href="" name=""><i class="bi bi-trash"></i></a>
+                        <!-- <a class="btn btn-danger" href="" name=""><i class="bi bi-trash"></i></a> -->
                     </td>
                 </tr>
                 <?php endforeach;?>
@@ -85,7 +87,7 @@
             contenido.innerHTML="";
             error.innerHTML = "";
             if(data.length===0){
-                error.innerHTML=<p>No hay coincidencias con la busqueda</p>;
+                error.innerHTML=`<p>No hay coincidencias con la busqueda</p>`;
                 return
             }
             data.forEach(empleado => {
@@ -93,27 +95,25 @@
                 <tr>
                     <td>${empleado.id_empleado}</td>
                     <td>${empleado.nombre_empleado}</td>
-                    <td>${empleado.dni_empleado}</td>
-                    <td>${empleado.telefono_empleado}</td>
                     <td>${empleado.apellido_paterno_empleado}</td>
                     <td>${empleado.apellido_materno_empleado}</td>
+                    <td>${empleado.dni_empleado}</td>
+                    <td>${empleado.telefono_empleado}</td>
                     <td>${empleado.nombre_usuario}</td>
                     <td>${empleado.fecha_ingreso}</td>
                     <td>${empleado.nombre_rol}</td>
-                    <td>${empleado.clave}</td>
-                    <td>${empleado.estado}</td>
                     <td style="width: 1%; white-space: nowrap">
                     <form action="<?=BASE_URL?>empleados/actualizar" method="POST">
                             <input type="hidden" name="id" value="${empleado.id_empleado}">
                             <button class="btn btn-info" type="submit" name="edit"><i class="bi bi-pencil"></i></button>
                     </form>
-                    <a class="btn btn-danger" href="" name=""><i class="bi bi-trash"></i></a>
+                    
                     </td>
                 </tr>
                 `
             });
         }).catch(error => {
-            error.innerHTML = <p>Ocurrio un error inesperado</p>;
+            error.innerHTML = `<p>Ocurrio un error inesperado</p>`;
         })
 }
 </script>

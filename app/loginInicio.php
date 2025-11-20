@@ -10,7 +10,7 @@ if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['inicio'])){
     $controlador=new LoginController();
     $usuario=$controlador->autentificarUsuario();
     if(!empty($usuario)){
-    if($usuario['nombre_usuario']==$usuarioActual && $contraseña==$usuario['clave']){
+    if($usuario['nombre_usuario']==$usuarioActual && password_verify($contraseña, $usuario['clave'])){
         $_SESSION['id_empleado']=$usuario['id_empleado'];
         $_SESSION['usuario']=$usuario['nombre_usuario'];
         $_SESSION['rol']=$usuario['nombre_rol'];

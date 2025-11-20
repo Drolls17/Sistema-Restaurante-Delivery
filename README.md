@@ -109,3 +109,6 @@ El sistema está estructurado en torno al patrón **Modelo-Vista-Controlador (MV
 
 ### Sistema de Pedido
 **Atender Pedido:** Permite buscar y explorar platillos en el menú, mostrando nombre, precio, promociones, cantidad disponible e imagen. 
+
+### Acceso al sistema
+**Para acceder al sistema se le proporcionara las siguientes credenciales:** Usuario: admin, Contraseña: 1234, desde el rol de administrador es posible acceder a la vista publica en la seccion de ventas, para demostrar que el rol de trabajador tiene acceso limitado le recomendamos realizar la creación de una cuenta para la vista de trabajador.

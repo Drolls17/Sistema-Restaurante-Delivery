@@ -44,7 +44,7 @@ class EmpleadoController extends Controller {
             $usuario = $_POST['user'] ?? '';
             $fechaIngreso = $_POST['fecha'] ?? date('Y-m-d');
             $rolEmpleado = intval($_POST['rol']) ?? 1;
-            $clave=$_POST['clave'];
+            $clave=password_hash($_POST['clave'],PASSWORD_DEFAULT);
             $employeeModel = $this->loadModel('Empleado');
          // Asumiendo un valor por defecto
             $employeeModel->agregarEmpleado($nombreEmpleado, $apellidoPaterno, $apellidoMaterno, $dniEmpleado, $telefonoEmpleado, $usuario, $fechaIngreso, $rolEmpleado, $clave);
